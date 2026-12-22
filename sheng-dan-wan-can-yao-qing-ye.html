@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>聖誕晚餐邀請頁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-950:#071a12; --green-900:#0a2418; --green-800:#0f3120; --green-700:#17452d;
+    --gold:#c9a24b; --gold-2:#e8c97a; --gold-3:#f4e3b2;
+    --cream:#f7efdc; --cream-2:#efe3c8; --ink:#2a2118; --muted:#cdbf9f;
+    --red:#b3402f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    color:var(--cream);
+    background:
+      radial-gradient(900px 520px at 50% -8%, rgba(232,201,122,.20), transparent 60%),
+      radial-gradient(700px 500px at 88% 108%, rgba(23,69,45,.85), transparent 65%),
+      radial-gradient(600px 420px at 8% 96%, rgba(179,64,47,.14), transparent 60%),
+      linear-gradient(180deg,var(--green-900),var(--green-950) 70%);
+    min-height:100svh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .frame{position:fixed;inset:10px;border:1px solid rgba(201,162,75,.45);border-radius:22px;pointer-events:none;z-index:4}
+  .frame::after{content:"";position:absolute;inset:4px;border:1px solid rgba(201,162,75,.18);border-radius:18px}
+  .lights{position:relative;z-index:2;width:min(880px,100%);margin:0 auto;display:block}
+  .bulb{animation:twinkle 1.9s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.45}to{opacity:1}}
+  main{position:relative;z-index:2;width:min(680px,100%);margin:0 auto;padding:2px 20px 56px}
+  .eyebrow{text-align:center;letter-spacing:.42em;text-indent:.42em;font-size:11px;font-weight:700;color:var(--gold-2);margin:6px 0 0}
+  .progress{display:flex;justify-content:center;gap:8px;margin:16px 0 4px;min-height:10px}
+  .progress i{width:26px;height:3px;border-radius:99px;background:rgba(247,239,220,.18);transition:background .3s}
+  .progress i.on{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  section.step{display:none;animation:rise .5s cubic-bezier(.2,.8,.25,1)}
+  section.step.active{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  h1,h2{font-family:"Noto Serif TC",serif;text-align:center;line-height:1.35;margin:0}
+  h1{font-size:clamp(29px,7.6vw,42px);font-weight:900}
+  h1 .gold{color:var(--gold-2)}
+  h2{font-size:clamp(25px,6.4vw,34px);font-weight:900}
+  .sub{text-align:center;color:var(--muted);line-height:1.75;font-size:15px;margin:14px auto 0;max-width:30em}
+  .tree-wrap{display:flex;justify-content:center;margin:10px 0 2px}
+  .tree-wrap svg{width:min(210px,52vw);height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.45))}
+  .orn{animation:twinkle 1.6s ease-in-out infinite alternate}
+  .star{transform-origin:110px 26px;animation:starpulse 2.2s ease-in-out infinite}
+  @keyframes starpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+  /* step 1 buttons arena */
+  .arena{position:relative;height:238px;margin-top:10px}
+  .btn-yes{
+    position:absolute;left:50%;top:26px;transform:translateX(-50%) scale(var(--yes-scale,1));
+    transform-origin:center;transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+    appearance:none;border:0;cursor:pointer;min-height:56px;padding:15px 46px;border-radius:999px;
+    font:inherit;font-size:19px;font-weight:900;letter-spacing:.14em;text-indent:.14em;color:#33270e;
+    background:linear-gradient(180deg,var(--gold-3),var(--gold-2) 55%,var(--gold));
+    box-shadow:0 10px 28px rgba(201,162,75,.35),inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .btn-yes:active{filter:brightness(.96)}
+  .btn-no{
+    position:absolute;left:50%;top:118px;transform:translateX(-50%) scale(var(--no-scale,1));
+    transition:left .28s cubic-bezier(.2,.9,.3,1.2),top .28s cubic-bezier(.2,.9,.3,1.2),transform .28s;
+    appearance:none;cursor:pointer;min-height:48px;padding:11px 34px;border-radius:999px;white-space:nowrap;
+    font:inherit;font-size:16px;font-weight:700;letter-spacing:.12em;text-indent:.12em;color:var(--cream-2);
+    background:rgba(247,239,220,.06);border:1px solid rgba(247,239,220,.38);
+  }
+  .tease{text-align:center;min-height:24px;color:var(--gold-2);font-size:14px;font-weight:700;margin-top:2px}
+
+  /* option grids */
+  .label{font-size:12px;font-weight:900;letter-spacing:.3em;text-indent:.05em;color:var(--gold-2);margin:28px 2px 12px;text-align:center}
+  .grid-dates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .grid-times{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .chip{
+    appearance:none;cursor:pointer;font:inherit;color:var(--cream);text-align:center;
+    background:rgba(247,239,220,.05);border:1px solid rgba(201,162,75,.32);border-radius:16px;
+    padding:14px 4px 12px;min-height:64px;transition:all .2s;position:relative;
+  }
+  .chip b{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+  .chip span{display:block;font-size:12px;color:var(--muted);margin-top:3px;font-weight:700}
+  .chip.time{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;padding:16px 2px;min-height:56px}
+  .chip.sel{background:linear-gradient(180deg,rgba(232,201,122,.24),rgba(201,162,75,.14));border-color:var(--gold-2);box-shadow:0 0 0 1px var(--gold-2),0 8px 22px rgba(0,0,0,.3)}
+  .chip.sel span{color:var(--gold-3)}
+  .chip .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;
+    font-size:10px;font-weight:900;letter-spacing:.08em;padding:2px 9px;border-radius:99px;white-space:nowrap}
+
+  .grid-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .card{
+    appearance:none;cursor:pointer;font:inherit;text-align:left;color:var(--cream);
+    background:linear-gradient(180deg,rgba(247,239,220,.07),rgba(247,239,220,.03));
+    border:1px solid rgba(201,162,75,.3);border-radius:18px;padding:18px 16px 16px;min-height:128px;
+    transition:all .2s;position:relative;
+  }
+  .card svg{width:34px;height:34px;stroke:var(--gold-2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;margin-top:10px}
+  .card span{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:5px}
+  .card.sel{border-color:var(--gold-2);background:linear-gradient(180deg,rgba(232,201,122,.22),rgba(201,162,75,.1));box-shadow:0 0 0 1px var(--gold-2),0 10px 26px rgba(0,0,0,.32)}
+  .card.sel span{color:var(--cream-2)}
+  .card .check{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;
+    border:1px solid rgba(201,162,75,.55);display:grid;place-items:center;font-size:12px;color:#33270e;font-weight:900}
+  .card.sel .check{background:var(--gold-2);border-color:var(--gold-2)}
+  .card .check::after{content:"";opacity:0}
+  .card.sel .check::after{content:"✓";opacity:1}
+
+  .grid-after{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn-next{
+    appearance:none;border:0;cursor:pointer;min-height:54px;padding:14px 42px;border-radius:999px;
+    font:inherit;font-size:17px;font-weight:900;letter-spacing:.12em;text-indent:.12em;color:#33270e;
+    background:linear-gradient(180deg,var(--gold-3),var(--gold-2) 55%,var(--gold));
+    box-shadow:0 10px 28px rgba(201,162,75,.3),inset 0 1px 0 rgba(255,255,255,.65);
+    transition:opacity .2s,filter .2s;
+  }
+  .btn-next:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+  .btn-back,.btn-skip{
+    appearance:none;background:none;border:0;cursor:pointer;font:inherit;color:var(--muted);
+    font-size:14px;font-weight:700;padding:14px 10px;min-height:48px;text-decoration:underline;text-underline-offset:4px;
+  }
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:12px;min-height:18px}
+
+  /* ticket */
+  .ticket{
+    margin-top:26px;background:linear-gradient(180deg,#fbf4e2,var(--cream) 60%,var(--cream-2));
+    color:var(--ink);border-radius:22px;padding:30px 26px 26px;position:relative;
+    box-shadow:0 24px 50px rgba(0,0,0,.45);
+  }
+  .ticket::before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,162,75,.65);border-radius:15px;pointer-events:none}
+  .ticket .stamp{position:absolute;top:18px;right:20px;width:52px;height:52px;border:1.5px solid rgba(179,64,47,.75);
+    border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;
+    font-size:10px;font-weight:900;letter-spacing:.1em;line-height:1.35;transform:rotate(10deg)}
+  .ticket h3{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;text-align:center;margin:2px 0 4px}
+  .ticket .t-sub{text-align:center;font-size:11px;letter-spacing:.38em;text-indent:.38em;color:#9a7c36;font-weight:900}
+  .rows{margin:22px 4px 0;border-top:1px dashed rgba(154,124,54,.55)}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px dashed rgba(154,124,54,.4);font-size:15px}
+  .row dt{color:#8a6f35;font-weight:900;letter-spacing:.14em;white-space:nowrap}
+  .row dd{margin:0;font-weight:900;text-align:right}
+  .blessing{font-family:"Noto Serif TC",serif;text-align:center;font-size:16.5px;line-height:1.95;margin:24px 6px 0;color:#4a3a20}
+  .sign{text-align:right;font-family:"Noto Serif TC",serif;font-size:17px;font-weight:900;margin:16px 8px 2px;color:#4a3a20}
+  .perfo{position:relative;height:0}
+  .perfo::before,.perfo::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--green-950)}
+  .perfo::before{left:-39px}.perfo::after{right:-39px}
+  .copied{text-align:center;color:var(--gold-2);font-weight:900;font-size:14px;min-height:22px;margin-top:14px}
+
+  .burst{position:fixed;z-index:6;pointer-events:none;font-size:20px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(46vh) rotate(300deg);opacity:0}}
+  .bell{display:inline-block;transform-origin:top center}
+  .bell.ring{animation:ring .7s ease-in-out 3}
+  @keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-18deg)}}
+  @media (max-width:420px){
+    .grid-dates,.grid-times{gap:8px}
+    .chip b{font-size:17px}
+    .ticket{padding:26px 20px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="frame" aria-hidden="true"></div>
+
+<svg class="lights" viewBox="0 0 880 74" aria-hidden="true">
+  <path d="M-10 6 Q 220 66 440 30 T 890 10" fill="none" stroke="rgba(201,162,75,.5)" stroke-width="1.6"/>
+  <g id="bulbs"></g>
+</svg>
+
+<main>
+  <p class="eyebrow">MERRY CHRISTMAS</p>
+  <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- Step 1 -->
+  <section class="step active" id="step1">
+    <div class="tree-wrap" aria-hidden="true">
+      <svg viewBox="0 0 220 240">
+        <path class="star" d="M110 8l5.5 12.5L129 22l-10 9 3 13.5L110 37l-12 7.5L101 31l-10-9 13.5-1.5z" fill="#e8c97a"/>
+        <path d="M110 34 L152 96 H68 Z" fill="#1d5a39"/>
+        <path d="M110 72 L168 148 H52 Z" fill="#17452d"/>
+        <path d="M110 112 L184 196 H36 Z" fill="#123a26"/>
+        <rect x="100" y="196" width="20" height="20" rx="3" fill="#6b4a2a"/>
+        <path d="M74 84 Q110 102 146 84 M60 132 Q110 154 160 132 M48 178 Q110 202 172 178" fill="none" stroke="#c9a24b" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+        <g>
+          <circle class="orn" cx="96" cy="76" r="5" fill="#e8c97a"/>
+          <circle class="orn" cx="126" cy="88" r="5" fill="#c0503c" style="animation-delay:.4s"/>
+          <circle class="orn" cx="84" cy="122" r="5.5" fill="#c0503c" style="animation-delay:.8s"/>
+          <circle class="orn" cx="110" cy="134" r="5.5" fill="#e8c97a" style="animation-delay:.2s"/>
+          <circle class="orn" cx="140" cy="120" r="5" fill="#f4e3b2" style="animation-delay:1s"/>
+          <circle class="orn" cx="72" cy="168" r="6" fill="#e8c97a" style="animation-delay:.6s"/>
+          <circle class="orn" cx="112" cy="180" r="6" fill="#c0503c" style="animation-delay:1.2s"/>
+          <circle class="orn" cx="150" cy="166" r="5.5" fill="#f4e3b2" style="animation-delay:.1s"/>
+        </g>
+        <ellipse cx="110" cy="228" rx="72" ry="7" fill="rgba(247,239,220,.14)"/>
+      </svg>
+    </div>
+    <h1>平安夜，願意跟我<br>一起吃頓<span class="gold">聖誕晚餐</span>嗎？</h1>
+    <p class="sub">不用準備什麼，人到就好。<br>剩下的，交給燈光、熱湯，還有我。</p>
+    <div class="arena" id="arena">
+      <button class="btn-yes" id="btnYes" type="button">好啊</button>
+      <button class="btn-no" id="btnNo" type="button">不要</button>
+    </div>
+    <p class="tease" id="tease" aria-live="polite"></p>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="step" id="step2">
+    <h2><span class="bell" id="bell">🔔</span> 太好了！<br>那我們哪天見？</h2>
+    <p class="sub">平安夜最有氣氛，不過你選的日子，<br>都會變成好日子。</p>
+    <p class="label">選 一 天</p>
+    <div class="grid-dates" id="dates"></div>
+    <p class="label">幾 點 開 飯</p>
+    <div class="grid-times" id="times"></div>
+    <div class="nav">
+      <button class="btn-back" type="button" data-back="1">← 上一步</button>
+      <button class="btn-next" type="button" id="next2">就這天 →</button>
+    </div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="step" id="step3">
+    <h2>想吃什麼樣的<br>聖誕晚餐？</h2>
+    <p class="sub">挑一個你今晚最想要的氛圍，<br>訂位的事我來煩惱。</p>
+    <div class="grid-cards" id="styles"></div>
+    <div class="nav">
+      <button class="btn-back" type="button" data-back="2">← 上一步</button>
+      <button class="btn-next" type="button" id="next3" disabled>選好了 →</button>
+    </div>
+    <p class="hint" id="hint3">先挑一張卡片吧</p>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="step" id="step4">
+    <h2>吃飽之後，<br>想去哪裡走走？</h2>
+    <p class="sub">最後一個小問題，不想選也可以跳過。<br>反正夜還長，慢慢來。</p>
+    <div class="grid-after" id="afters"></div>
+    <div class="nav">
+      <button class="btn-back" type="button" data-back="3">← 上一步</button>
+      <button class="btn-next" type="button" id="next4">完成邀請 →</button>
+      <button class="btn-skip" type="button" id="skip4">跳過這題</button>
+    </div>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="step" id="step5">
+    <h2>約好了，<br>聖誕夜見 🎄</h2>
+    <div class="ticket">
+      <div class="stamp">平安夜<br>限定</div>
+      <p class="t-sub">CHRISTMAS DINNER</p>
+      <h3>聖誕晚餐邀請卡</h3>
+      <dl class="rows">
+        <div class="row"><dt>日期</dt><dd id="tDate">—</dd></div>
+        <div class="row"><dt>時間</dt><dd id="tTime">—</dd></div>
+        <div class="row"><dt>晚餐</dt><dd id="tStyle">—</dd></div>
+        <div class="row"><dt>餐後</dt><dd id="tAfter">—</dd></div>
+      </dl>
+      <p class="blessing">願這個冬天，有人陪你把熱湯喝完，<br>把燈看亮，把話慢慢說完。<br>聖誕快樂，我們到時候見。</p>
+      <p class="sign">— Spencer</p>
+    </div>
+    <div class="nav">
+      <button class="btn-next" type="button" id="btnCopy">複製結果回傳</button>
+      <button class="btn-back" type="button" id="btnRestart">重新選一次</button>
+    </div>
+    <p class="copied" id="copied" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var state = { date:"12/24", dateLabel:"12月24日（四）平安夜", time:"20:45", style:"", after:"看聖誕樹" };
+
+  /* ---- string lights ---- */
+  var bulbs = document.getElementById("bulbs");
+  var colors = ["#e8c97a","#c0503c","#f4e3b2","#7fb069"];
+  var pts = [[60,26],[140,42],[220,50],[300,48],[380,40],[460,32],[540,30],[620,32],[700,28],[780,20],[845,14]];
+  pts.forEach(function(p,i){
+    var g = document.createElementNS("http://www.w3.org/2000/svg","g");
+    g.innerHTML = '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[0]+'" y2="'+(p[1]+9)+'" stroke="rgba(201,162,75,.6)" stroke-width="1.4"/>'+
+      '<circle class="bulb" cx="'+p[0]+'" cy="'+(p[1]+15)+'" r="5.5" fill="'+colors[i%4]+'" style="animation-delay:'+(i*0.23)+'s"/>';
+    bulbs.appendChild(g);
+  });
+
+  /* ---- snow ---- */
+  var canvas = document.getElementById("snow"), ctx = canvas.getContext("2d");
+  var flakes = [], W, H, reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize(){
+    W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight;
+    var n = Math.min(130, Math.floor(W/9));
+    flakes = [];
+    for(var i=0;i<n;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+0.7,
+      s:Math.random()*0.7+0.35,drift:Math.random()*1.2-0.6,ph:Math.random()*Math.PI*2,o:Math.random()*0.55+0.3});
+  }
+  window.addEventListener("resize", resize); resize();
+  var t = 0;
+  (function draw(){
+    ctx.clearRect(0,0,W,H); t += 0.008;
+    flakes.forEach(function(f){
+      f.y += f.s; f.x += f.drift*0.3 + Math.sin(t*2+f.ph)*0.35;
+      if(f.y > H+6){ f.y = -6; f.x = Math.random()*W; }
+      if(f.x > W+6) f.x = -6; if(f.x < -6) f.x = W+6;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle = "rgba(247,239,220,"+f.o+")"; ctx.fill();
+    });
+    if(!reduced) requestAnimationFrame(draw);
+  })();
+
+  /* ---- steps ---- */
+  var progress = document.querySelectorAll("#progress i");
+  function go(n){
+    document.querySelectorAll("section.step").forEach(function(s){ s.classList.remove("active"); });
+    document.getElementById("step"+n).classList.add("active");
+    progress.forEach(function(el,i){ el.classList.toggle("on", i < n); });
+    window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+  }
+  progress[0].classList.add("on");
+  document.querySelectorAll("[data-back]").forEach(function(b){
+    b.addEventListener("click", function(){ go(parseInt(b.getAttribute("data-back"),10)); });
+  });
+
+  /* ---- step 1: runaway No ---- */
+  var arena = document.getElementById("arena"),
+      btnYes = document.getElementById("btnYes"),
+      btnNo = document.getElementById("btnNo"),
+      tease = document.getElementById("tease");
+  var lines = ["不要","你確定嗎？","再想想嘛","平安夜欸…","有聖誕樹喔","還有熱可可喔","真的不要？","我會難過的","好啦，點「好啊」","抓不到我～"];
+  var teases = ["","欸，它跑掉了","它好像不太想被點","聖誕老人說：選好啊","樹都亮了，就差你了","熱可可已經在等你了","「好啊」都變這麼大了","你看，它越跑越小了","這是命運的安排","放棄吧，點好啊就對了"];
+  var dodges = 0;
+  function dodge(e){
+    if(e) e.preventDefault();
+    dodges = Math.min(dodges+1, lines.length-1);
+    btnNo.textContent = lines[dodges];
+    tease.textContent = teases[dodges];
+    var aw = arena.clientWidth, ah = arena.clientHeight;
+    var bw = btnNo.offsetWidth, bh = btnNo.offsetHeight;
+    var x = 6 + Math.random()*Math.max(10, aw-bw-12);
+    var y = 96 + Math.random()*Math.max(10, ah-bh-104);
+    btnNo.style.left = x+"px"; btnNo.style.top = y+"px";
+    btnNo.style.setProperty("--no-scale", Math.max(0.55, 1-dodges*0.05));
+    btnNo.style.transform = "scale("+Math.max(0.55,1-dodges*0.05)+")";
+    btnYes.style.setProperty("--yes-scale", Math.min(1.38, 1+dodges*0.045));
+  }
+  btnNo.addEventListener("pointerenter", function(e){ if(e.pointerType==="mouse") dodge(e); });
+  btnNo.addEventListener("pointerdown", dodge);
+  btnNo.addEventListener("click", dodge);
+
+  function celebrate(){
+    var glyphs = ["❄","✦","❅","✧","•"];
+    for(var i=0;i<42;i++){
+      var s = document.createElement("span");
+      s.className = "burst"; s.textContent = glyphs[i%glyphs.length];
+      s.style.left = (Math.random()*96+2)+"vw";
+      s.style.top = (Math.random()*22-4)+"vh";
+      s.style.color = i%3===0 ? "#e8c97a" : "#f7efdc";
+      s.style.fontSize = (13+Math.random()*18)+"px";
+      s.style.animationDuration = (1.6+Math.random()*1.6)+"s";
+      document.body.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 3400); })(s);
+    }
+    var bell = document.getElementById("bell");
+    bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring");
+  }
+  btnYes.addEventListener("click", function(){ celebrate(); go(2); });
+
+  /* ---- step 2: date & time ---- */
+  var dates = [
+    {v:"12/24", label:"12月24日（四）平安夜", sub:"平安夜", tag:"主推"},
+    {v:"12/25", label:"12月25日（五）聖誕節", sub:"聖誕節"},
+    {v:"12/26", label:"12月26日（六）", sub:"星期六"},
+    {v:"12/27", label:"12月27日（日）", sub:"星期日"}
+  ];
+  var times = ["18:30","19:00","20:00","20:45"];
+  var datesEl = document.getElementById("dates"), timesEl = document.getElementById("times");
+  dates.forEach(function(d){
+    var b = document.createElement("button");
+    b.type="button"; b.className="chip"+(d.v===state.date?" sel":"");
+    b.innerHTML = (d.tag?'<span class="tag">'+d.tag+'</span>':"")+"<b>"+d.v+"</b><span>"+d.sub+"</span>";
+    b.setAttribute("aria-pressed", d.v===state.date ? "true":"false");
+    b.addEventListener("click", function(){
+      state.date=d.v; state.dateLabel=d.label;
+      datesEl.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); c.setAttribute("aria-pressed","false"); });
+      b.classList.add("sel"); b.setAttribute("aria-pressed","true");
+    });
+    datesEl.appendChild(b);
+  });
+  times.forEach(function(tm){
+    var b = document.createElement("button");
+    b.type="button"; b.className="chip time"+(tm===state.time?" sel":""); b.textContent=tm;
+    b.setAttribute("aria-pressed", tm===state.time ? "true":"false");
+    b.addEventListener("click", function(){
+      state.time=tm;
+      timesEl.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); c.setAttribute("aria-pressed","false"); });
+      b.classList.add("sel"); b.setAttribute("aria-pressed","true");
+    });
+    timesEl.appendChild(b);
+  });
+  document.getElementById("next2").addEventListener("click", function(){ go(3); });
+
+  /* ---- step 3: dinner style ---- */
+  var ICONS = {
+    wine:'<svg viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8.5 21h7"/></svg>',
+    candle:'<svg viewBox="0 0 24 24"><path d="M12 3c1.6 2 1.6 3.6 0 5-1.6-1.4-1.6-3 0-5z"/><path d="M9 11h6v9H9zM6 20h12"/></svg>',
+    pasta:'<svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M8 10c1-2 3-2 4 0M12 9c1-2 3-2 4 0M7 21h10"/></svg>',
+    flame:'<svg viewBox="0 0 24 24"><path d="M12 3c2 3.5 5 5.5 5 9.5a5 5 0 0 1-10 0C7 9 9.5 7 10.5 4.5c.8 1.2 1.5 2 2.5 2.5C12.6 5.6 12.3 4.3 12 3z"/><path d="M4 21h16"/></svg>',
+    grill:'<svg viewBox="0 0 24 24"><path d="M4 10h16a8 5 0 0 1-16 0z"/><path d="M7 16l-2 5M17 16l2 5M9 6c0-1.5 1.5-1.5 1.5-3M14 6c0-1.5 1.5-1.5 1.5-3"/></svg>',
+    gift:'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10"/><path d="M12 10v10M4 14h16M12 10c-4 0-5-4.5-2.5-5.5C12 3.6 12 10 12 10zm0 0c4 0 5-4.5 2.5-5.5C12 3.6 12 10 12 10z"/></svg>',
+    tree:'<svg viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5M9 21h6"/></svg>',
+    lights:'<svg viewBox="0 0 24 24"><path d="M3 5q9 6 18 0"/><circle cx="7" cy="8.6" r="1.6"/><circle cx="12" cy="9.8" r="1.6"/><circle cx="17" cy="8.6" r="1.6"/><path d="M5 20h14M8 20v-4M16 20v-4"/></svg>',
+    mug:'<svg viewBox="0 0 24 24"><path d="M5 9h12v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M17 11h1.5a2.8 2.8 0 0 1 0 5.6H17M8.5 5.5c0-1.2 1.2-1.2 1.2-2.5M12.5 5.5c0-1.2 1.2-1.2 1.2-2.5"/></svg>',
+    moon:'<svg viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 1 1 9.5 5 6.5 6.5 0 0 0 19 14.5z"/><path d="M17.5 4l.6 1.6L19.7 6.2l-1.6.6L17.5 8.4l-.6-1.6-1.6-.6 1.6-.6z"/></svg>'
+  };
+  var styles = [
+    {icon:"wine", name:"法式餐酒館", note:"燈光低低的，酒杯輕輕碰一下的那種"},
+    {icon:"candle", name:"燭光晚餐", note:"只有燭光和你，話可以慢慢說"},
+    {icon:"pasta", name:"義式小館", note:"巷子裡的溫馨小店，義大利麵捲好捲滿"},
+    {icon:"flame", name:"鐵板燒", note:"師傅在面前表演，熱鬧又好吃"},
+    {icon:"grill", name:"燒肉慶祝", note:"滋滋作響的慶祝感，乾杯剛剛好"},
+    {icon:"gift", name:"給我驚喜", note:"全權交給我，你負責期待就好"}
+  ];
+  var stylesEl = document.getElementById("styles");
+  var next3 = document.getElementById("next3"), hint3 = document.getElementById("hint3");
+  styles.forEach(function(s){
+    var b = document.createElement("button");
+    b.type="button"; b.className="card"; b.setAttribute("aria-pressed","false");
+    b.innerHTML = '<span class="check"></span>'+ICONS[s.icon]+"<b>"+s.name+"</b><span>"+s.note+"</span>";
+    b.addEventListener("click", function(){
+      state.style = s.name;
+      stylesEl.querySelectorAll(".card").forEach(function(c){ c.classList.remove("sel"); c.setAttribute("aria-pressed","false"); });
+      b.classList.add("sel"); b.setAttribute("aria-pressed","true");
+      next3.disabled = false; hint3.textContent = "「"+s.name+"」，好選擇。";
+    });
+    stylesEl.appendChild(b);
+  });
+  next3.addEventListener("click", function(){ if(state.style) go(4); });
+
+  /* ---- step 4: after dinner ---- */
+  var afters = [
+    {icon:"tree", name:"看聖誕樹", note:"去看那棵亮亮的樹，拍張照留念"},
+    {icon:"lights", name:"散步看燈", note:"沿著燈飾慢慢走，消食也聊天"},
+    {icon:"mug", name:"喝杯熱可可", note:"找間小店，把手和心都暖起來"},
+    {icon:"moon", name:"直接回家休息", note:"吃飽就回家，舒服地結束這晚"}
+  ];
+  var aftersEl = document.getElementById("afters");
+  afters.forEach(function(a){
+    var b = document.createElement("button");
+    b.type="button"; b.className="card"+(a.name===state.after?" sel":"");
+    b.setAttribute("aria-pressed", a.name===state.after ? "true":"false");
+    b.innerHTML = '<span class="check"></span>'+ICONS[a.icon]+"<b>"+a.name+"</b><span>"+a.note+"</span>";
+    b.addEventListener("click", function(){
+      state.after = a.name;
+      aftersEl.querySelectorAll(".card").forEach(function(c){ c.classList.remove("sel"); c.setAttribute("aria-pressed","false"); });
+      b.classList.add("sel"); b.setAttribute("aria-pressed","true");
+    });
+    aftersEl.appendChild(b);
+  });
+
+  function finish(after){
+    state.after = after;
+    document.getElementById("tDate").textContent = state.dateLabel;
+    document.getElementById("tTime").textContent = state.time;
+    document.getElementById("tStyle").textContent = state.style || "給我驚喜";
+    document.getElementById("tAfter").textContent = state.after;
+    document.getElementById("copied").textContent = "";
+    celebrate(); go(5);
+  }
+  document.getElementById("next4").addEventListener("click", function(){ finish(state.after); });
+  document.getElementById("skip4").addEventListener("click", function(){ finish("到時候再決定"); });
+
+  /* ---- copy & restart ---- */
+  document.getElementById("btnCopy").addEventListener("click", function(){
+    var text = "🎄 聖誕晚餐約好了！\n"+
+      "日期："+state.dateLabel+"\n"+
+      "時間："+state.time+"\n"+
+      "晚餐："+(state.style||"給我驚喜")+"\n"+
+      "餐後："+state.after+"\n"+
+      "— Spencer，聖誕夜見";
+    var done = function(){ document.getElementById("copied").textContent = "複製好了，貼回去傳給我就完成 ✓"; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ document.getElementById("copied").textContent = text; }
+      ta.remove();
+    }
+  });
+  document.getElementById("btnRestart").addEventListener("click", function(){ go(1); });
+})();
+</script>
+</body>
+</html>
